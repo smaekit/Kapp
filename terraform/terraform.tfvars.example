@@ -1,0 +1,10 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# NEVER commit terraform.tfvars to source control.
+
+subscription_id        = "00000000-0000-0000-0000-000000000000"
+environment            = "dev"
+location               = "swedencentral"
+project                = "kapp"
+aks_node_count         = 2
+aks_node_vm_size       = "Standard_D2s_v5"
+aks_kubernetes_version = "1.31"

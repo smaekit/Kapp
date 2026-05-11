@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kapp
+  namespace: kapp
+  annotations:
+    kubernetes.io/ingress.class: "nginx"
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    # Uncomment to enable automatic TLS via cert-manager:
+    # cert-manager.io/cluster-issuer: "letsencrypt-prod"
+  labels:
+    app.kubernetes.io/name: kapp
+    app.kubernetes.io/component: api
+spec:
+  # Uncomment to enable TLS (requires cert-manager or a manually created secret):
+  # tls:
+  #   - hosts:
+  #       - kapp.yourdomain.com
+  #     secretName: kapp-tls
+  rules:
+    - host: kapp.yourdomain.com   # Replace with your actual domain
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: kapp
+                port:
+                  number: 80

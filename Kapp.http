@@ -1,0 +1,6 @@
+@Kapp_HostAddress = http://localhost:5047
+
+GET {{Kapp_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

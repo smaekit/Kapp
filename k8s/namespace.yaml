@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kapp
+  labels:
+    app.kubernetes.io/name: kapp
+    app.kubernetes.io/managed-by: kubectl
